@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TELEVORA — L’Internet & la Fibre expliqués en 3D</title>
+<style>
+:root{--ink:#090D16;--bl:#0055FF;--co:#FF3B30;--cy:#00D4FF;--ye:#FFD60A;--bg:#F8FAFC;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}html,body{margin:0;height:100%}
+body{background:radial-gradient(#CBD5E1 1px,transparent 1px) 0 0/14px 14px,var(--bg);color:var(--ink);font:14px/1.45 system-ui,"Segoe UI",sans-serif;overflow:hidden}
+h1,h2,h3,summary,.btn,.pill{font-family:"Arial Black",Impact,system-ui,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+#app{height:100%;display:flex;flex-direction:column;gap:10px;padding:10px}
+.cb{border:3px solid var(--ink);border-radius:12px;background:#fff;box-shadow:4px 4px 0 var(--ink)}
+nav{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px 12px}
+.logo{background:var(--bl);color:#fff;padding:4px 12px;font:900 20px "Arial Black",Impact,sans-serif;border:3px solid var(--ink);transform:rotate(-2deg);box-shadow:3px 3px 0 var(--ink)}
+.logo i{color:var(--ye);font-style:normal}.sub{font-size:11px;font-weight:700;max-width:150px;line-height:1.2}
+.pill{padding:4px 10px;border:2px solid var(--ink);border-radius:99px;background:var(--cy);font-size:11px;cursor:pointer;transform:skew(-6deg)}.pill:hover{background:var(--ye)}
+.tr{font-size:11px;font-weight:800;background:var(--ye);border:2px solid var(--ink);padding:2px 8px;transform:rotate(-1.5deg)}
+.btn{padding:8px 12px;border:3px solid var(--ink);border-radius:10px;background:#fff;box-shadow:3px 3px 0 var(--ink);cursor:pointer;font-size:12px;color:var(--ink);transition:all .08s}
+.btn:active{transform:translate(2px,2px);box-shadow:none}.btn.ye{background:var(--ye)}.btn.co{background:var(--co);color:#fff}.btn.bl{background:var(--bl);color:#fff}.btn.on{background:var(--bl);color:#fff}
+main{flex:1;min-height:0;display:grid;grid-template-columns:400px 1fr;gap:12px}
+#L{overflow:auto;display:flex;flex-direction:column;gap:12px;padding:4px 8px 8px 2px}
+.sec summary{padding:9px 12px;cursor:pointer;font-size:13px;background:var(--ye);border-radius:8px 8px 0 0;list-style:none}.sec:not([open]) summary{border-radius:8px}.bd{padding:12px}
+.row{display:flex;gap:8px}#q{flex:1;min-width:0;padding:8px 10px;border:3px solid var(--ink);border-radius:10px;font:700 13px ui-monospace,monospace;outline:0}#q:focus{background:#E8F4FF}
+#err{color:var(--co);font-weight:800;font-size:12px;margin-top:6px}
+.chips{display:grid;gap:6px;margin-top:10px}.chip{display:block;width:100%;text-align:left;padding:7px 10px;border:2px solid var(--ink);border-radius:10px;background:#fff;cursor:pointer;font:inherit;color:var(--ink)}
+.chip b{font:900 12px ui-monospace,monospace;color:var(--bl)}.chip.on{background:var(--cy);box-shadow:3px 3px 0 var(--ink)}.chip small{display:block;font-size:11px;color:#334155}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g2 .full{grid-column:1/-1}
+.comps{display:grid;grid-template-columns:1fr 1fr;gap:6px}.comp{padding:7px;border:2px solid var(--ink);border-radius:10px;background:#fff;cursor:pointer;font:700 11px inherit;font-family:inherit;color:var(--ink);text-align:left;border-left:8px solid var(--c)}.comp.on{background:var(--ye);box-shadow:3px 3px 0 var(--ink)}
+.bub{position:relative;margin-top:14px;padding:10px 12px;border:3px solid var(--ink);border-radius:14px;background:#fff;font-size:13px}
+.bub:after{content:"";position:absolute;left:28px;top:-17px;border:8px solid transparent;border-bottom:14px solid var(--ink)}.bub:before{content:"";position:absolute;left:30px;top:-11px;border:6px solid transparent;border-bottom:11px solid #fff;z-index:1}
+.bub b{display:block;font:900 11px "Arial Black",sans-serif;text-transform:uppercase;color:var(--bl)}.bub code{font-size:11px;color:#475569}
+.task{display:flex;gap:10px;align-items:center;width:100%;margin-bottom:6px;padding:7px 9px;border:2px solid var(--ink);border-radius:10px;background:#fff;cursor:pointer;font:inherit;color:var(--ink);text-align:left}.task.on{background:var(--cy);box-shadow:3px 3px 0 var(--ink)}.task em{font-style:normal;font-size:22px}.task b{font-size:12px}.task u{margin-left:auto;text-decoration:none;font:900 11px ui-monospace,monospace;color:var(--bl);white-space:nowrap}
+.big{font:900 26px "Arial Black",sans-serif;color:var(--bl)}.meter{height:20px;border:3px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden;margin:6px 0}.meter i{display:block;height:100%;background:var(--cy);transition:width .4s,background .4s}.meter.mid i{background:var(--ye)}.meter.bad i{background:var(--co)}
+.pow{position:relative;margin-top:10px;padding:10px 12px;border:3px solid var(--ink);border-radius:16px;background:var(--ye);font-weight:800;transform:rotate(-1deg)}.pow.bad{background:var(--co);color:#fff}.pow.ok{background:#B8F5D0}.pow h4{margin:0 0 4px;font:900 20px "Arial Black",Impact,sans-serif;text-transform:uppercase}.pow .btn{margin-top:6px;color:var(--ink)}
+#C{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 35%,#fff,#DCEBFF 70%);min-height:320px}
+#C canvas{display:block;width:100%;height:100%}.ic{position:absolute;font-size:24px;pointer-events:none;transform:translate(-50%,-50%);filter:drop-shadow(2px 2px 0 #090D16)}
+#call{position:absolute;transform:translate(-50%,-100%);margin-top:-16px;max-width:230px;padding:8px 10px;border:3px solid var(--ink);border-radius:14px;background:#fff;box-shadow:3px 3px 0 var(--ink);font-size:12px;pointer-events:none;z-index:4}
+#call:after{content:"";position:absolute;left:50%;bottom:-17px;margin-left:-8px;border:8px solid transparent;border-top:14px solid var(--ink)}#call b{font:900 11px "Arial Black",sans-serif;text-transform:uppercase;color:var(--bl)}
+#xdemo{position:absolute;top:10px;right:10px;display:none;z-index:6}
+#modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(9,13,22,.75);padding:16px}#modal.show{display:flex}
+.mb{width:min(900px,100%);max-height:100%;overflow:auto;background:#fff;border:4px solid var(--ink);box-shadow:8px 8px 0 var(--bl);border-radius:14px;padding:14px}
+.vid{position:relative;aspect-ratio:16/9;background:#000;border:3px solid var(--ink);overflow:hidden}.vid video{width:100%;height:100%;display:block}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;background:var(--ye)}.hide{display:none!important}
+#sub{position:absolute;left:6%;right:6%;bottom:16%;text-align:center;color:#fff;font-weight:800;text-shadow:0 2px 6px #000;pointer-events:none}
+.ctl{display:flex;gap:8px;align-items:center;margin:10px 0;flex-wrap:wrap}.ctl input[type=range]{flex:1;min-width:100px;accent-color:var(--bl)}
+#sb{margin:0;padding-left:20px}#sb li{padding:4px 6px;border-radius:6px}#sb li.on{background:var(--ye);font-weight:800}
+body.demo nav,body.demo #L{display:none}
+#badge{position:absolute;transform:translate(-50%,-100%);padding:5px 12px;border:3px solid var(--ink);border-radius:10px;background:#FACC15;font:900 13px "Arial Black",sans-serif;text-transform:uppercase;box-shadow:3px 3px 0 var(--ink);white-space:nowrap;pointer-events:none;z-index:3}#badge.bad{background:#EF4444;color:#fff}
+.ic.lag{background:#EF4444;color:#fff;font:900 12px "Arial Black",sans-serif;border:2px solid var(--ink);border-radius:8px;padding:2px 6px;filter:none;white-space:nowrap}
+#cap{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:none;min-width:min(420px,90%);padding:8px 14px;border:3px solid var(--ink);border-radius:12px;background:var(--ye);box-shadow:4px 4px 0 var(--ink);font:900 14px "Arial Black",sans-serif;text-transform:uppercase;z-index:6;text-align:center}
+#cap i{display:block;height:8px;margin-top:6px;border:2px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden}#cap i b{display:block;height:100%;background:var(--co)}body.demo #cap{display:block}
+#pow3{position:absolute;left:50%;top:18%;transform:translateX(-50%) rotate(-4deg);display:none;padding:10px 22px;background:#EF4444;color:#fff;border:4px solid var(--ink);border-radius:18px;font:900 28px Impact,"Arial Black",sans-serif;box-shadow:6px 6px 0 var(--ink);z-index:5}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:7}#flash.go{animation:fl .6s ease-out}@keyframes fl{0%{opacity:1}100%{opacity:0}}
+#pp,#sk,#mu,#tm{display:none}body.demo main{grid-template-columns:1fr}body.demo #app{padding:0}body.demo #C{border:0;border-radius:0;box-shadow:none}body.demo #xdemo{display:block}
+@media(max-width:900px){body{overflow:auto}#app{height:auto}main{display:flex;flex-direction:column}#C{order:-1;height:62vh;flex:none}#L{overflow:visible}}
+</style></head><body>
+<div id="app">
+<nav class="cb">
+<div class="logo">⚡TELE<i>VORA</i></div><div class="sub">L’Internet & la Fibre expliqués en 3D</div>
+<span class="pill" data-ref="TVR-FIBRE-MAX">Box Fibre</span><span class="pill" data-ref="TVR-FREE-PRO">Free Pro</span><span class="pill" data-ref="TVR-5G-NOMAD">Mobile 5G</span><span class="pill" data-go="D">Test Débit</span>
+<span class="tr">Expert Gratuit 24h/24</span><span class="tr">★ 4.5/5 Avis Vérifiés</span>
+<button class="btn co" id="vbtn" style="margin-left:auto">🎬 SPOT VIDÉO 30s (DÉFI TELEVORA)</button>
+</nav>
+<main>
+<aside id="L">
+<details class="cb sec" open id="sA"><summary>🔎 A · Recherche par référence</summary><div class="bd">
+<div class="row"><input id="q" list="dl" placeholder="Ex: TVR-FREE-PRO" autocomplete="off" spellcheck="false"><button class="btn ye" id="go">ANALYSER !</button></div><datalist id="dl"></datalist><div id="err"></div><div class="chips" id="chips"></div></div></details>
+<details class="cb sec" open id="sB"><summary>🎛️ B · Contrôles 3D & caméra</summary><div class="bd g2">
+<button class="btn full" id="bex">💥 VUE ÉCLATÉE 3D</button><button class="btn bl" id="bdemo">🎥 MODE DÉMO VIDÉO</button><button class="btn" id="bcam">🔄 RÉINIT. CAMÉRA</button></div></details>
+<details class="cb sec" open id="sC"><summary>🧩 C · Inspecteur de pièces</summary><div class="bd" id="Cc"></div></details>
+<details class="cb sec" open id="sD"><summary>🚀 D · Test débit visuel</summary><div class="bd" id="Dd"></div></details>
+</aside>
+<section id="C" class="cb"><button class="btn co" id="xdemo">✕ QUITTER LA DÉMO</button><div id="call" class="hide"></div><div id="badge"></div><div id="cap"></div><div id="pow3">POW ! SATURATION !</div><div id="flash"></div></section>
+</main></div>
+<div id="modal"><div class="mb" id="mb"></div></div>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script>
+const $=s=>document.querySelector(s),V=a=>new THREE.Vector3(a[0],a[1],a[2]);
+/* ---------- DATA ---------- */
+const H=[
+{name:"Streaming 4K HDR (3 TV)",requiredMbps:75,iconName:"🎬",description:"Trois films ultra-HD en même temps."},
+{name:"Cloud Gaming 120 FPS",requiredMbps:120,iconName:"🎮",description:"Jouer en ligne sans saccades."},
+{name:"Téléchargement Jeu 100 Go",requiredMbps:500,iconName:"📦",description:"Un gros jeu qui arrive à pleine vitesse."},
+{name:"Visio 4K + Cloud Pro (15 postes)",requiredMbps:1500,iconName:"🏢",description:"Toute une équipe en visio et sur le cloud."}];
+const OF={shell:[0,2.4,0],ant:[0,.4,-1.8],cpu:[-.9,.5,.9],bk:[-.9,1.5,.9],optic:[1.6,.4,.2],pcb:[0,-.6,0]};
+const CL={shell:"#00D4FF",ant:"#FF3B30",cpu:"#FFD60A",bk:"#7CFFB2",optic:"#B388FF",pcb:"#0055FF"};
+const R={shell:"La coque protège la box, évacue la chaleur et cache toute l’électronique.",ant:"Les antennes captent et envoient le Wi-Fi vers vos téléphones et ordinateurs.",cpu:"Le cerveau de la box : il trie chaque donnée et l’envoie au bon appareil.",bk:"Si la ligne principale tombe, ce module prend le relais pour garder internet.",optic:"Il reçoit le signal de l’opérateur (lumière, radio ou ligne) et le transforme en internet.",pcb:"La carte mère relie toutes les puces, comme le réseau routier d’une ville."};
+const IDS=["shell","ant","cpu","bk","optic","pcb"];
+const mk=n=>IDS.map((id,i)=>({id,name:n[i][0],rolePlainFrench:R[id],technicalSpec:n[i][1],explodedOffset:OF[id],highlightColor:CL[id]}));
+const P=[
+{reference:"TVR-FREE-PRO",name:"Freebox Pro Fibre 8 Gb/s",category:"Free Pro",price:"39,99 €/mois HT",specs:{downloadMbps:8000,uploadMbps:8000,latencyMs:2,wifiStandard:"Wi-Fi 7 · Backup 5G",maxDevices:500},hardwareType:"rack-gateway",heavyTasks:H,
+components:mk([["Châssis Rack 1U","Acier 1,2 mm"],["Antennes Wi-Fi 7 MIMO","8 antennes 360°"],["Processeur Réseau Quad-Core","Quad-Core 2,8 GHz"],["Backup 4G/5G Intégré","5G Sub-6 GHz de secours"],["Module Optique SFP+","8 Gbps symétrique"],["Carte mère redondante","Double alimentation"]])},
+{reference:"TVR-FIBRE-MAX",name:"TELEVORA Box Fibre Ultra",category:"Box Fibre",price:"29,99 €/mois",specs:{downloadMbps:2000,uploadMbps:1000,latencyMs:4,wifiStandard:"Wi-Fi 6E",maxDevices:128},hardwareType:"tower-router",heavyTasks:H,
+components:mk([["Coque Tour ventilée","ABS ignifugé"],["Antennes MIMO 360°","4×4 MIMO, 6 dBi"],["Processeur Réseau Quad-Core","ARM 2,0 GHz"],["Backup 4G/5G Intégré","Emplacement 4G"],["Module Optique SFP+","2,5 Gbps XGS-PON"],["Carte mère Wi-Fi 6E","6 couches"]])},
+{reference:"TVR-5G-NOMAD",name:"Forfait & Pocket 5G Turbo",category:"Mobile 5G",price:"19,99 €/mois",specs:{downloadMbps:800,uploadMbps:150,latencyMs:14,wifiStandard:"5G Sub-6GHz · Wi-Fi 6",maxDevices:32},hardwareType:"pocket-5g",heavyTasks:H,
+components:mk([["Coque Poche","Polycarbonate 190 g"],["Antennes MIMO 360°","2×2 Sub-6 GHz"],["Processeur Réseau Quad-Core","SoC 5G 6 nm"],["Backup 4G/5G Intégré","Repli 4G LTE"],["Module Radio 5G","Bandes n1/n3/n78"],["Carte mère compacte","Batterie 5000 mAh"]])},
+{reference:"TVR-START-BOX",name:"Box Internet Essentiel",category:"Box Fibre",price:"15,99 €/mois",specs:{downloadMbps:100,uploadMbps:20,latencyMs:22,wifiStandard:"Wi-Fi 5",maxDevices:16},hardwareType:"compact-box",heavyTasks:H,
+components:mk([["Coque Compacte","Plastique recyclé"],["Antennes MIMO 360°","2×2, 3 dBi"],["Processeur Réseau Quad-Core","Quad-Core 880 MHz"],["Backup 4G/5G Intégré","Non inclus (option)"],["Module Optique / VDSL","Fibre ou VDSL2"],["Carte mère basique","4 couches"]])}];
+const DIMS={"tower-router":{w:1.3,h:2.2,d:1.3,n:4},"rack-gateway":{w:3.2,h:.7,d:1.8,n:4},"pocket-5g":{w:1.1,h:1.8,d:.35,n:2},"compact-box":{w:2,h:.5,d:1.5,n:2}};
+const SB=[[0,7,"Internet, c’est flou ? Ouvrons la box !"],[7,15,"Vue éclatée : chaque pièce a un rôle."],[15,23,"Les impulsions de lumière montrent votre vrai débit."],[23,30,"TELEVORA — Internet, enfin lisible."]];
+/* ---------- STATE ---------- */
+const S={p:P[0],ex:false,sel:null,tasks:new Set(),demo:false};
+const use=()=>[...S.tasks].reduce((a,i)=>a+H[i].requiredMbps,0),ratio=()=>use()/S.p.specs.downloadMbps;
+/* ---------- THREE ---------- */
+const C=$("#C"),rd=new THREE.WebGLRenderer({antialias:true,alpha:true});rd.setPixelRatio(Math.min(devicePixelRatio,2));C.prepend(rd.domElement);
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,100),HOME=V([4,2.6,10]);cam.position.copy(HOME);
+const ctl=new THREE.OrbitControls(cam,rd.domElement);ctl.enableDamping=true;ctl.autoRotateSpeed=1.6;ctl.maxDistance=22;
+sc.add(new THREE.AmbientLight(0xffffff,.85));
+const k1=new THREE.DirectionalLight(0xffffff,1);k1.position.set(5,8,6);sc.add(k1);
+const k2=new THREE.PointLight(0x00d4ff,.8,25);k2.position.set(-6,3,2);sc.add(k2);
+const grid=new THREE.GridHelper(24,24,0x090d16,0x0055ff);grid.material.transparent=true;grid.material.opacity=.3;sc.add(grid);
+const OLM=new THREE.MeshBasicMaterial({color:0x090d16,side:THREE.BackSide});
+const mat=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,metalness:.25,roughness:.5},o||{}));
+function ink(m,s){const o=new THREE.Mesh(m.geometry,OLM);o.scale.setScalar(s||1.07);o.userData.ol=1;m.add(o);return m}
+const box=(w,h,d,m,x,y,z,nl)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x||0,y||0,z||0);return nl?o:ink(o,1.08)};
+let dev=null,fc=null,ex=0,T=0;
+function build(t){
+ const{w,h,d,n}=DIMS[t],g=new THREE.Group(),parts={},f=Math.min(1,w/1.3);
+ const add=(id,grp,x,y,z)=>{grp.position.set(x,y,z);grp.userData={id,base:grp.position.clone()};g.add(grp);parts[id]=grp};
+ const sh=new THREE.Group();
+ sh.add(box(w,h,d,new THREE.MeshPhysicalMaterial({color:0x7fb2ff,metalness:.1,roughness:.15,transparent:true,opacity:.35,depthWrite:false}),0,0,0,1));
+ sh.add(box(w*1.02,.06,d*1.02,mat(0x090d16),0,-h/2,0,1));
+ sh.add(box(w*.5,.05,.02,mat(0xffd60a,{emissive:0xffd60a,emissiveIntensity:.6}),0,h*.25,d/2+.01,1));
+ add("shell",sh,0,0,0);
+ const pcb=new THREE.Group();pcb.add(box(w*.85,.05,d*.85,mat(0x0b7a4a),0,0,0));
+ [[.2,.3,.25],[.3,-.25,.2],[0,.1,.18],[-.3,-.3,.22],[.1,-.1,.3]].forEach(c=>pcb.add(box(w*c[2]*.4,.05,d*.12,mat(0x2b3550),w*c[0],.05,d*c[1])));
+ add("pcb",pcb,0,-h/2+.18,0);
+ const cs=Math.max(.22,f*.3),cpu=new THREE.Group();cpu.add(box(cs,.08,cs,mat(0x2b3550)));cpu.add(box(cs*.7,.02,cs*.7,mat(0xffd60a,{metalness:.8,roughness:.25}),0,.05,0,1));
+ add("cpu",cpu,-w*.2,-h/2+.28,0);
+ const bk=new THREE.Group();bk.add(box(cs*1.3,.14,cs*.9,mat(0x1f2937)));bk.add(box(cs*.4,.03,cs*.3,mat(0x7cffb2,{emissive:0x7cffb2,emissiveIntensity:.8}),-cs*.3,.09,0,1));bk.add(box(cs*.4,.03,cs*.3,mat(0xff3b30),cs*.3,.09,0,1));
+ add("bk",bk,-w*.2,-h/2+.42,-d*.22);
+ const op=new THREE.Group();op.add(box(w*.2,.1,d*.3,mat(0xcbd5e1,{metalness:.8,roughness:.3})));op.add(box(w*.1,.05,.03,mat(0x00d4ff,{emissive:0x00d4ff,emissiveIntensity:1}),0,0,d*.15+.02,1));
+ add("optic",op,w*.25,-h/2+.26,-d*.2);
+ const an=new THREE.Group(),ah=Math.min(h*.9,1.5);
+ for(let i=0;i<n;i++){const x=(i-(n-1)/2)*w*.28,c=ink(new THREE.Mesh(new THREE.CylinderGeometry(.045,.055,ah,12),mat(0x1f2937)),1.25);c.position.set(x,0,0);an.add(c);const tip=new THREE.Mesh(new THREE.SphereGeometry(.07,12,12),mat(0xff3b30,{emissive:0xff3b30,emissiveIntensity:.4}));tip.position.set(x,ah/2,0);an.add(ink(tip,1.3))}
+ add("ant",an,0,0,-d/2-.12);
+ for(const id in parts){parts[id].userData.meshes=[];parts[id].traverse(o=>{if(o.isMesh&&!o.userData.ol){o.userData.e0=o.material.emissive.getHex();o.userData.i0=o.material.emissiveIntensity;parts[id].userData.meshes.push(o)}})}
+ return{group:g,parts,h};
+}
+function rebuild(){
+ if(dev)sc.remove(dev.group);
+ dev=build(S.p.hardwareType);sc.add(dev.group);grid.position.y=-dev.h/2-.9;
+ dev.off={};S.p.components.forEach(c=>dev.off[c.id]=V(c.explodedOffset));
+}
+/* pulses */
+const TM=new THREE.MeshBasicMaterial({transparent:true,opacity:.5}),PM=new THREE.MeshBasicMaterial(),PM2=new THREE.MeshBasicMaterial(),cur=new THREE.Color(0x06b6d4),cur2=new THREE.Color(0xfacc15),CAS=new THREE.MeshBasicMaterial({color:0x090d16,transparent:true,opacity:.35,depthWrite:false}),OUT=new THREE.MeshBasicMaterial({color:0x090d16,side:THREE.BackSide,transparent:true,opacity:.85});
+const NP=[[5.5,2.4,.5],[6,.7,-2],[6,-.3,2],[4.6,2.8,-2.6]];
+const mkCurve=pts=>{const c=new THREE.CatmullRomCurve3(pts.map(V));[[.05,TM],[.12,CAS],[.14,OUT]].forEach(a=>sc.add(new THREE.Mesh(new THREE.TubeGeometry(c,48,a[0],8,false),a[1])));
+ const m=[],sp=new THREE.SphereGeometry(1,10,10);for(let i=0;i<16;i++){const s=new THREE.Mesh(sp,i%2?PM2:PM);m.push(s);sc.add(s)}return{c,m}};
+const inC=mkCurve([[-7,1.4,3],[-3.5,-.4,1.6],[-.6,0,.2]]);
+const outC=NP.map(p=>mkCurve([[.6,0,0],[2.6,p[1]*.3+.8,p[2]*.5],p]));
+const nodes=NP.map((p,i)=>{const g=new THREE.Group(),L=[];const b=(w,h,d,c,x,y,z,r)=>{const m=box(w,h,d,mat(c,{metalness:.1}),x,y,z);if(r)m.rotation.x=r;g.add(m);return m};
+ if(i==0){b(.8,.5,.06,0x0f172a,0,.1,0);b(.64,.38,.02,0x06b6d4,0,.1,.04);b(.3,.05,.2,0x475569,0,-.2,0)}
+ else if(i==1){b(.6,.14,.3,0x7c3aed,0,0,0);b(.12,.1,.12,0x090d16,-.18,.1,0);b(.12,.1,.12,0x090d16,.18,.1,0);b(.08,.03,.08,0xfacc15,.05,.09,.05)}
+ else if(i==2){for(let k=0;k<3;k++){b(.5,.14,.34,0x64748b,0,-.18+k*.17,0);b(.06,.04,.02,0x22c55e,.18,-.18+k*.17,.18)}}
+ else{b(.7,.04,.46,0x94a3b8,0,-.15,0);b(.64,.4,.03,0x0f172a,0,.07,-.22,-.15);b(.54,.32,.01,0x06b6d4,0,.07,-.2,-.15)}
+ g.traverse(o=>{if(o.isMesh&&!o.userData.ol)L.push(o)});g.userData.L=L;g.position.set(p[0],p[1],p[2]);g.userData.base=g.position.clone();sc.add(g);return g});
+const icons=H.map(t=>{const e=document.createElement("div");e.className="ic";e.textContent=t.iconName;C.appendChild(e);return e});
+const tv=new THREE.Vector3();
+function flow(cv,n,sp,sz,t0){for(let i=0;i<cv.m.length;i++){const s=cv.m[i];if(i<n){const t=(t0*sp+i/n)%1;s.visible=true;s.position.copy(cv.c.getPoint(t));cv.c.getTangent(t,tv);s.lookAt(s.position.x+tv.x,s.position.y+tv.y,s.position.z+tv.z);s.scale.set(sz,sz,sz*2.6)}else s.visible=false}}
+/* interaction */
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let dn=null;
+rd.domElement.addEventListener("pointerdown",e=>dn=[e.clientX,e.clientY]);
+rd.domElement.addEventListener("pointerup",e=>{if(!dn||Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>5)return;const r=rd.domElement.getBoundingClientRect();
+ mouse.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mouse,cam);
+ let id=null;for(const h of ray.intersectObjects(dev.group.children,true)){let o=h.object;while(o&&!o.userData.id)o=o.parent;if(!o)continue;if(o.userData.id!=="shell"){id=o.userData.id;break}id=id||"shell"}
+ choose(id)});
+function camHome(){fc={t:V([0,0,0]),c:HOME.clone()}}
+function choose(id){selPart(S.sel===id?null:id)}
+function selPart(id){S.sel=id;if(S.sel)S.ex=true;
+ const dir=cam.position.clone().sub(ctl.target).normalize();
+ if(S.sel){const t=dev.parts[S.sel].userData.base.clone().add(dev.off[S.sel]);fc={t,c:t.clone().addScaledVector(dir,3.8)}}else fc={t:V([0,0,0]),c:dir.multiplyScalar(9.5)};
+ sync();rC()}
+/* loop */
+const clk=new THREE.Clock(),CC={ok:new THREE.Color(0x06b6d4),yel:new THREE.Color(0xfacc15),bad:new THREE.Color(0xef4444)},pv=new THREE.Vector3(),ll=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0x090d16,depthTest:false})),ldot=new THREE.Mesh(new THREE.SphereGeometry(.07,10,10),new THREE.MeshBasicMaterial({color:0x090d16,depthTest:false}));ll.renderOrder=ldot.renderOrder=10;ll.frustumCulled=false;ll.visible=ldot.visible=false;sc.add(ll,ldot);
+const proj=(o,el)=>{o.getWorldPosition?o.getWorldPosition(pv):pv.copy(o);pv.project(cam);el.style.left=(pv.x*.5+.5)*C.clientWidth+"px";el.style.top=(-pv.y*.5+.5)*C.clientHeight+"px"};
+const nf=n=>Math.round(n).toLocaleString("fr-FR");
+function badgeTxt(r,dl){if(S.demo&&dst==3)return"⚡ "+nf(dl)+" Mb/s — ZÉRO LATENCE !";if(r>1)return"⚠️ "+nf(dl)+" Mb/s — SATURATION !";if(r>.7)return"⚡ "+nf(Math.max(dl-use(),0))+" Mb/s — FLUX TENDU";return"⚡ "+nf(dl)+" Mb/s — "+(dl>=2000?"FLUX ULTRA-RAPIDE":"FLUX STABLE")}
+function tick(){requestAnimationFrame(tick);const dt=Math.min(clk.getDelta(),.05);T+=dt;if(S.demo)demoStep();
+ ex+=((S.ex?1:0)-ex)*Math.min(1,dt*3.5);
+ for(const id in dev.parts){const g=dev.parts[id];g.position.copy(g.userData.base).addScaledVector(dev.off[id],ex);
+  const on=S.sel===id,c=new THREE.Color(CL[id]);g.userData.meshes.forEach(m=>{if(on){m.material.emissive.copy(c);m.material.emissiveIntensity=.55+.35*Math.sin(T*4)}else{m.material.emissive.setHex(m.userData.e0);m.material.emissiveIntensity=m.userData.i0}})}
+ if(fc){ctl.target.lerp(fc.t,.06);cam.position.lerp(fc.c,.06);if(ctl.target.distanceTo(fc.t)<.02&&cam.position.distanceTo(fc.c)<.05)fc=null}
+ ctl.update();
+ const dl=S.p.specs.downloadMbps,r=ratio(),nrm=Math.min(1,Math.max(0,Math.log10(dl/50)/Math.log10(200)));
+ cur.lerp(r>1?CC.bad:CC.ok,.08);cur2.lerp(r>1?CC.bad:CC.yel,.08);TM.color.copy(cur);PM.color.copy(cur);PM2.color.copy(cur2);
+ const sp=(.1+.5*nrm)*(r>1?.55:1),n=Math.round(3+11*nrm),sz=.05+.04*nrm,tt=r>1?Math.floor(T*6)/6:T;
+ flow(inC,n,sp,sz,tt);
+ outC.forEach((o,i)=>{const on=S.tasks.has(i),g=nodes[i],lag=on&&r>1;
+  g.userData.L.forEach(m=>{if(on){m.material.emissive.copy(cur);m.material.emissiveIntensity=.55}else{m.material.emissive.setHex(0);m.material.emissiveIntensity=0}});
+  g.position.copy(g.userData.base);if(on&&!lag)g.position.y+=.08*Math.abs(Math.sin(T*3+i));if(lag){g.position.x+=(Math.random()-.5)*.08;g.position.z+=(Math.random()-.5)*.08}
+  flow(o,on?Math.max(2,Math.round(n*Math.min(1,H[i].requiredMbps/dl*3))):0,sp,sz,tt);
+  const ic=icons[i];ic.classList.toggle("lag",lag);ic.textContent=lag?"⚠️ LAG !":H[i].iconName;proj(g.position.clone().add(V([0,.7,0])),ic)});
+ const call=$("#call");if(S.sel){dev.parts[S.sel].getWorldPosition(pv);const pa=pv.clone(),R_=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,0),U_=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,1),an=pa.clone().addScaledVector(R_,1.5).addScaledVector(U_,1.3);ll.visible=ldot.visible=true;ll.geometry.setFromPoints([pa,an]);ldot.position.copy(pa);proj(an,call)}else{ll.visible=ldot.visible=false}
+ const bd=$("#badge");bd.textContent=badgeTxt(r,dl);bd.classList.toggle("bad",r>1);proj(inC.c.getPoint(.5).add(V([0,.9,0])),bd);
+ rd.render(sc,cam)}
+function fit(){const w=C.clientWidth,h=C.clientHeight;if(!w||!h)return;rd.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
+new ResizeObserver(fit).observe(C);
+/* ---------- UI ---------- */
+function sync(){$("#bex").classList.toggle("on",S.ex);$("#bdemo").classList.toggle("on",S.demo)}
+function rC(){const p=S.p,s=p.specs,c=p.components.find(x=>x.id===S.sel);
+ $("#Cc").innerHTML=`<div style="margin-bottom:8px"><b style="font-family:'Arial Black',sans-serif">${p.name}</b><br><span style="font-size:12px">${p.reference} · ${p.price} · ${s.downloadMbps}↓/${s.uploadMbps}↑ Mbps · ${s.latencyMs} ms</span></div>
+ <div class="comps">${p.components.map(x=>`<button class="comp ${S.sel===x.id?"on":""}" style="--c:${x.highlightColor}" data-c="${x.id}">${x.name}</button>`).join("")}</div>
+ <div class="bub">${c?`<b>À quoi ça sert en vrai ?</b><span style="font-weight:800">${c.name}</span><br>${c.rolePlainFrench}<br><code>${c.technicalSpec}</code>`:`<b>À quoi ça sert en vrai ?</b>Cliquez une pièce ici ou dans la scène 3D pour la découvrir !`}</div>`;
+ const el=$("#call");if(c){el.classList.remove("hide");el.style.borderColor="#090D16";el.innerHTML=`<b>${c.name}</b><br>${c.rolePlainFrench}`}else el.classList.add("hide")}
+function fmt(s){if(s<60)return Math.round(s)+" s";if(s<3600)return Math.floor(s/60)+" min "+Math.round(s%60)+" s";return Math.floor(s/3600)+" h "+String(Math.round(s%3600/60)).padStart(2,"0")+" m"}
+function rD(){const s=S.p.specs,u=use(),r=ratio(),cl=r>1?"bad":r>.7?"mid":"",av=Math.max(s.downloadMbps-u,s.downloadMbps*.03);
+ const up=P.filter(q=>q.specs.downloadMbps>=u&&q.specs.downloadMbps>s.downloadMbps).sort((a,b)=>a.specs.downloadMbps-b.specs.downloadMbps)[0]||(S.p.reference!=="TVR-FREE-PRO"?P[0]:null);
+ let al=`<div class="pow ok"><h4>YEAH !</h4>Réseau fluide : votre offre encaisse cette charge.</div>`;
+ if(r>1)al=`<div class="pow bad"><h4>POW ! SATURATION !</h4>${u} Mbps demandés pour ${s.downloadMbps} Mbps.${up?`<br>Passez à <b>${up.reference}</b> (${up.specs.downloadMbps} Mbps) !<br><button class="btn ye" data-ref="${up.reference}">VOIR ${up.reference}</button>`:""}</div>`;
+ else if(r>.7)al=`<div class="pow"><h4>ATTENTION !</h4>Réseau presque saturé : ralentissements possibles.</div>`;
+ $("#Dd").innerHTML=`<div class="g2"><div><small>Débit dispo (Mbps)</small><div class="big" id="tdl">–</div></div><div><small>Ping (ms)</small><div class="big" id="tlt">–</div></div></div>
+ <div style="margin-top:6px;font-weight:800">Charge : ${u} / ${s.downloadMbps} Mbps (${Math.round(r*100)} %)</div><div class="meter ${cl}"><i style="width:${Math.min(100,r*100)}%"></i></div>
+ ${H.map((t,i)=>`<button class="task ${S.tasks.has(i)?"on":""}" data-t="${i}"><em>${t.iconName}</em><div><b>${t.name}</b></div><u>${t.requiredMbps} Mbps</u></button>`).join("")}
+ <div style="margin-top:8px;font-weight:800">⏱ Fichier 50 Go : <span class="big" style="font-size:20px">${fmt(50*8192/av)}</span></div>${al}`;jit()}
+function jit(){const a=$("#tdl"),b=$("#tlt");if(!a)return;const s=S.p.specs,av=Math.max(s.downloadMbps-use(),s.downloadMbps*.03),r=ratio();
+ a.textContent=Math.round(av*(.97+.03*Math.random()));b.textContent=(s.latencyMs*(1+Math.max(0,r-.7)*2)+Math.random()).toFixed(1)}
+setInterval(jit,600);
+function chips(){$("#chips").innerHTML=P.map(p=>`<button class="chip ${p.reference===S.p.reference?"on":""}" data-ref="${p.reference}"><b>${p.reference}</b> — ${p.name}<small>${p.price} · ${p.specs.downloadMbps}/${p.specs.uploadMbps} Mbps · Ping ${p.specs.latencyMs} ms</small></button>`).join("")}
+$("#dl").innerHTML=P.map(p=>`<option value="${p.reference}">${p.name}</option>`).join("");
+function setP(ref){const p=P.find(x=>x.reference===ref);if(!p)return false;S.p=p;S.sel=null;S.tasks.clear();rebuild();fc=null;$("#q").value=ref;$("#err").textContent="";chips();rC();rD();return true}
+function analyse(){const v=$("#q").value.trim().toUpperCase();if(!setP(v)){const m=P.filter(p=>p.reference.includes(v));if(v&&m.length===1)setP(m[0].reference);else $("#err").textContent="💥 Référence inconnue ! Essayez : "+P.map(p=>p.reference).join(", ")}}
+$("#go").onclick=analyse;$("#q").addEventListener("keydown",e=>{if(e.key==="Enter")analyse()});
+document.addEventListener("click",e=>{const t=e.target.closest("[data-ref],[data-c],[data-t],[data-go]");if(!t)return;
+ if(t.dataset.ref)setP(t.dataset.ref);else if(t.dataset.c)choose(t.dataset.c);else if(t.dataset.go){const d=$("#s"+t.dataset.go);d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"})}
+ else{const i=+t.dataset.t;S.tasks.has(i)?S.tasks.delete(i):S.tasks.add(i);rD()}});
+$("#bex").onclick=()=>{S.ex=!S.ex;sync()};$("#bcam").onclick=camHome;
+/* demo mode */
+let dst=-1,dT0=0,dsub=-1;
+const STG=[["Le Problème : Saturation",6],["La Solution : Passage Free Pro",13],["Au Cœur de la Technologie",22],["Puissance Maximale",30]];
+function demoStep(){const t=((performance.now()-dT0)/1000)%30,st=t<6?0:t<13?1:t<22?2:3;
+ if(st!==dst){dst=st;S.sel=null;
+  if(st==0){setP("TVR-START-BOX");S.tasks=new Set([0,1,2]);S.ex=false;camHome()}
+  if(st==1){setP("TVR-FREE-PRO");S.tasks=new Set([0,1,2]);S.ex=false;fc={t:V([0,0,0]),c:V([2.4,1.5,6.2])};const f=$("#flash");f.classList.remove("go");void f.offsetWidth;f.classList.add("go")}
+  if(st==2){S.ex=true;dsub=-1}
+  if(st==3){ex=0;S.ex=false;S.tasks=new Set([0,1,2,3]);fc={t:V([1.5,.3,0]),c:V([5,3.5,14])}}
+  $("#pow3").style.display=st==0?"block":"none";rC();rD()}
+ if(st==2){const sub=t<17.5?"optic":"ant";if(sub!==dsub){dsub=sub;selPart(sub)}}
+ $("#cap").innerHTML=`Étape ${st+1}/4 · ${STG[st][0]}<br><small>${Math.floor(t)}s / 30s</small><i><b style="width:${t/30*100}%"></b></i>`}
+function demo(on){S.demo=on;document.body.classList.toggle("demo",on);ctl.autoRotate=on;ctl.autoRotateSpeed=.8;dst=-1;dT0=performance.now();$("#pow3").style.display="none";
+ if(!on){S.ex=false;S.sel=null;S.tasks.clear();setP(S.p.reference)}else S.sel=null;
+ sync();rC();rD();fit()}
+$("#bdemo").onclick=()=>demo(!S.demo);$("#xdemo").onclick=()=>demo(false);ctl.addEventListener("start",()=>{if(S.demo)demo(false)});
+/* video modal */
+const md=$("#modal"),mb=$("#mb"),tf=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+$("#vbtn").onclick=()=>{mb.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0">🎬 Spot 30s — Défi TELEVORA</h3><button class="btn co" id="mx">✕</button></div>
+<div class="vid"><video id="v" src="televora-promo-30s.mp4" controls preload="metadata" playsinline></video><div class="ph hide" id="ph"><h3 style="margin:0 0 6px">Spot 30 s à venir !</h3><p style="margin:0 0 10px">Déposez votre vidéo dans <code>televora-promo-30s.mp4</code> (à la racine du site).<br>En attendant, lancez le showcase automatique de 30 s :</p><button class="btn co" id="phd">🎥 LANCER LA DÉMO 30s</button></div><div id="sub"></div></div>
+<div class="ctl"><button class="btn ye" id="pp">▶</button><input type="range" id="sk" min="0" max="30" step="0.1" value="0"><button class="btn" id="mu">🔊</button><b id="tm">0:00 / 0:30</b><button class="btn bl" id="tr">Sous-titres ✓</button></div>
+<ol id="sb">${SB.map(s=>`<li><b>${tf(s[0])}–${tf(s[1])}</b> · ${s[2]}</li>`).join("")}</ol>`;
+ const v=$("#v"),sb=[...$("#sb").children];let tr=true;
+ v.onerror=()=>$("#ph").classList.remove("hide");$("#phd").onclick=()=>{closeM();demo(true)};
+ v.ontimeupdate=()=>{const t=v.currentTime;$("#sk").value=t;$("#tm").textContent=tf(t)+" / "+tf(v.duration||30);const i=SB.findIndex(s=>t>=s[0]&&t<s[1]);sb.forEach((l,j)=>l.classList.toggle("on",j===i));$("#sub").textContent=tr&&i>=0?SB[i][2]:""};
+ v.onended=()=>$("#pp").textContent="▶";
+ $("#pp").onclick=()=>{if(v.paused){v.play().catch(()=>{});$("#pp").textContent="⏸"}else{v.pause();$("#pp").textContent="▶"}};
+ $("#sk").oninput=e=>{v.currentTime=+e.target.value};
+ $("#mu").onclick=()=>{v.muted=!v.muted;$("#mu").textContent=v.muted?"🔇":"🔊"};
+ $("#tr").onclick=()=>{tr=!tr;$("#tr").textContent=tr?"Sous-titres ✓":"Sous-titres";$("#sub").textContent=""};
+ $("#mx").onclick=closeM;md.classList.add("show");v.muted=false;v.play().then(()=>$("#pp").textContent="⏸").catch(()=>{})};
+function closeM(){const v=$("#v");if(v)v.pause();md.classList.remove("show");mb.innerHTML=""}
+md.addEventListener("click",e=>{if(e.target===md)closeM()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(md.classList.contains("show"))closeM();else if(S.demo)demo(false)}});
+/* init */
+rebuild();chips();rC();rD();fit();sync();$("#q").value=S.p.reference;tick();
+</script></body></html>
